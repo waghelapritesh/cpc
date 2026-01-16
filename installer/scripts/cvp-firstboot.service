@@ -1,0 +1,16 @@
+[Unit]
+Description=CVP First Boot Setup Wizard
+After=multi-user.target
+ConditionPathExists=!/etc/cvp/.setup-complete
+
+[Service]
+Type=oneshot
+ExecStart=/opt/cvp/cvp-setup.sh
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
