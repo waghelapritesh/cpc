@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+__pycache__/
+
+# Build outputs
+dist/
+*.iso
+*.img
+*.squashfs
+
+# ISO build artifacts
+installer/output/
+/var/cache/cvp/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+*.cache
+
+# Temporary
+tmp/
+temp/
+*.tmp
+tmpclaude-*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Kubernetes secrets (keep templates only)
+*-secret.yaml
+!*-secret.yaml.example

@@ -1,0 +1,40 @@
+apiVersion: v2
+name: cpc
+description: Comprint Private Cloud - Complete deployment chart
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - private-cloud
+  - hypervisor
+  - virtualization
+  - kubernetes
+home: https://github.com/comprint/cpc
+maintainers:
+  - name: Comprint
+    email: support@comprint.com
+dependencies:
+  - name: api-gateway
+    version: 1.0.0
+    repository: file://./charts/api-gateway
+    condition: api-gateway.enabled
+  - name: private-cloud
+    version: 1.0.0
+    repository: file://./charts/private-cloud
+    condition: private-cloud.enabled
+  - name: storage
+    version: 1.0.0
+    repository: file://./charts/storage
+    condition: storage.enabled
+  - name: network
+    version: 1.0.0
+    repository: file://./charts/network
+    condition: network.enabled
+  - name: monitoring
+    version: 1.0.0
+    repository: file://./charts/monitoring
+    condition: monitoring.enabled
+  - name: alerting
+    version: 1.0.0
+    repository: file://./charts/alerting
+    condition: alerting.enabled

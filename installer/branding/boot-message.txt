@@ -1,0 +1,27 @@
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║     ██████╗██╗   ██╗██████╗                                                   ║
+║    ██╔════╝██║   ██║██╔══██╗                                                  ║
+║    ██║     ██║   ██║██████╔╝    Comprint Virtualizer Platform                 ║
+║    ██║     ╚██╗ ██╔╝██╔═══╝                                                   ║
+║    ╚██████╗ ╚████╔╝ ██║         Enterprise Virtualization Solution            ║
+║     ╚═════╝  ╚═══╝  ╚═╝                                                       ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║   Version 1.0.0                                Based on Debian 12 (Bookworm)  ║
+║                                                                               ║
+║   Features:                                                                   ║
+║   • KVM/QEMU Virtual Machine Management                                       ║
+║   • Docker Container Orchestration                                            ║
+║   • Ceph Distributed Storage                                                  ║
+║   • ZFS Advanced Filesystem                                                   ║
+║   • Open vSwitch Software-Defined Networking                                  ║
+║   • High Availability & Live Migration                                        ║
+║   • Web-Based Management Interface                                            ║
+║                                                                               ║
+║   Copyright (c) 2024 Comprint Technologies. All rights reserved.              ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+

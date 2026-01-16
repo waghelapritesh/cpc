@@ -1,0 +1,95 @@
+# CPC Development Docker Compose
+version: '3.8'
+
+services:
+  # CPC Main Application
+  cpc:
+    build:
+      context: ../
+      dockerfile: build/Dockerfile
+    container_name: cpc
+    ports:
+      - "80:80"
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=cpc-dev-secret
+      - CVP_API_URL=http://cvp-api:8080
+      - PROMETHEUS_URL=http://prometheus:9090
+      - GRAFANA_URL=http://grafana:3000
+      - MINIO_URL=http://minio:9000
+    volumes:
+      - cpc-data:/opt/cpc/data
+      - cpc-logs:/opt/cpc/logs
+    depends_on:
+      - prometheus
+      - minio
+    networks:
+      - cpc-network
+
+  # Prometheus for monitoring
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    container_name: cpc-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
+    networks:
+      - cpc-network
+
+  # Grafana for dashboards
+  grafana:
+    image: grafana/grafana:10.2.2
+    container_name: cpc-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - cpc-network
+
+  # MinIO for object storage
+  minio:
+    image: minio/minio:RELEASE.2024-01-01T16-36-33Z
+    container_name: cpc-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - cpc-network
+
+  # AlertManager
+  alertmanager:
+    image: prom/alertmanager:v0.26.0
+    container_name: cpc-alertmanager
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./config/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    networks:
+      - cpc-network
+
+volumes:
+  cpc-data:
+  cpc-logs:
+  prometheus-data:
+  grafana-data:
+  minio-data:
+
+networks:
+  cpc-network:
+    driver: bridge

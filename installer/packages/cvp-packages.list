@@ -1,0 +1,312 @@
+# CVP Required Packages List
+# Version: 1.0.0
+# Base: Debian 12 (Bookworm)
+
+# =============================================================================
+# CORE SYSTEM
+# =============================================================================
+linux-image-amd64
+linux-headers-amd64
+build-essential
+dkms
+sudo
+curl
+wget
+git
+vim
+nano
+htop
+iotop
+sysstat
+dstat
+nmon
+tmux
+screen
+rsync
+pv
+pigz
+lz4
+zstd
+bzip2
+unzip
+p7zip-full
+jq
+bc
+tree
+ncdu
+man-db
+
+# =============================================================================
+# VIRTUALIZATION - KVM/QEMU
+# =============================================================================
+qemu-kvm
+qemu-system-x86
+qemu-utils
+qemu-block-extra
+libvirt-daemon-system
+libvirt-clients
+libvirt-daemon
+libvirt-daemon-driver-qemu
+virtinst
+virt-manager
+virt-viewer
+libguestfs-tools
+ovmf
+swtpm
+swtpm-tools
+libnss-libvirt
+libosinfo-bin
+genisoimage
+spice-vdagent
+spice-client-gtk
+
+# =============================================================================
+# CONTAINERS - DOCKER
+# =============================================================================
+docker-ce
+docker-ce-cli
+containerd.io
+docker-buildx-plugin
+docker-compose-plugin
+# Fallback packages
+docker.io
+docker-compose
+containerd
+runc
+
+# =============================================================================
+# STORAGE - CEPH
+# =============================================================================
+ceph-common
+ceph-fuse
+ceph-base
+cephadm
+ceph-mds
+ceph-mgr
+ceph-mon
+ceph-osd
+radosgw
+rbd-nbd
+
+# =============================================================================
+# STORAGE - ZFS
+# =============================================================================
+zfsutils-linux
+zfs-dkms
+zfs-initramfs
+zfs-auto-snapshot
+
+# =============================================================================
+# STORAGE - GENERAL
+# =============================================================================
+lvm2
+mdadm
+multipath-tools
+multipath-tools-boot
+open-iscsi
+targetcli-fb
+tgt
+nfs-kernel-server
+nfs-common
+samba
+samba-common-bin
+cifs-utils
+glusterfs-client
+glusterfs-server
+smartmontools
+hdparm
+nvme-cli
+parted
+gdisk
+xfsprogs
+btrfs-progs
+e2fsprogs
+dosfstools
+exfatprogs
+ntfs-3g
+
+# =============================================================================
+# NETWORKING
+# =============================================================================
+openvswitch-switch
+openvswitch-common
+bridge-utils
+vlan
+ifupdown
+ifenslave
+net-tools
+iproute2
+iputils-ping
+dnsutils
+dnsmasq
+traceroute
+mtr-tiny
+tcpdump
+iperf3
+nmap
+netcat-openbsd
+ethtool
+arping
+iptables
+iptables-persistent
+nftables
+firewalld
+ufw
+wireguard
+wireguard-tools
+strongswan
+openvpn
+haproxy
+
+# =============================================================================
+# SECURITY
+# =============================================================================
+openssh-server
+openssh-client
+openssl
+ca-certificates
+gnupg
+gnupg2
+fail2ban
+apparmor
+apparmor-profiles
+apparmor-utils
+auditd
+audispd-plugins
+aide
+rkhunter
+chkrootkit
+acl
+libpam-google-authenticator
+
+# =============================================================================
+# WEB & MANAGEMENT
+# =============================================================================
+nginx
+nginx-extras
+cockpit
+cockpit-machines
+cockpit-storaged
+cockpit-networkmanager
+cockpit-podman
+cockpit-pcp
+python3-websockify
+novnc
+
+# =============================================================================
+# MONITORING
+# =============================================================================
+prometheus
+prometheus-node-exporter
+prometheus-alertmanager
+grafana
+collectd
+zabbix-agent
+nagios-nrpe-server
+snmpd
+snmp
+lm-sensors
+hddtemp
+
+# =============================================================================
+# PROGRAMMING & RUNTIMES
+# =============================================================================
+python3
+python3-pip
+python3-venv
+python3-dev
+python3-libvirt
+python3-docker
+python3-requests
+python3-flask
+python3-fastapi
+nodejs
+npm
+golang
+rustc
+cargo
+
+# =============================================================================
+# HARDWARE & FIRMWARE
+# =============================================================================
+firmware-linux
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+intel-microcode
+amd64-microcode
+pciutils
+usbutils
+dmidecode
+lshw
+hwinfo
+i2c-tools
+acpi
+acpid
+
+# =============================================================================
+# PERFORMANCE
+# =============================================================================
+tuned
+tuned-utils
+irqbalance
+numactl
+numad
+cpufrequtils
+linux-cpupower
+stress
+stress-ng
+fio
+iozone3
+sysbench
+
+# =============================================================================
+# HIGH AVAILABILITY
+# =============================================================================
+pacemaker
+corosync
+crmsh
+pcs
+resource-agents
+fence-agents
+drbd-utils
+keepalived
+
+# =============================================================================
+# BACKUP
+# =============================================================================
+borgbackup
+restic
+rclone
+duplicity
+rsnapshot
+bareos-client
+
+# =============================================================================
+# UTILITIES
+# =============================================================================
+bash-completion
+command-not-found
+apt-file
+apt-transport-https
+software-properties-common
+lsb-release
+locales
+console-setup
+keyboard-configuration
+tzdata
+cron
+at
+logrotate
+mlocate
+file
+less
+patch
+diffutils
+psmisc
+procps
+strace
+ltrace
+gdb
