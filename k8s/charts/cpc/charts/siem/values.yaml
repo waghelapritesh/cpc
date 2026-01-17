@@ -1,0 +1,27 @@
+# SIEM Service default values
+
+replicaCount: 2
+
+image:
+  repository: comprint/cpc-siem
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  type: ClusterIP
+  port: 8087
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 4Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+env:
+  CPC_SIEM_PORT: "8087"
+  WAZUH_URL: "https://wazuh:55000"

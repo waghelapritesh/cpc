@@ -1,0 +1,27 @@
+# VAPT Service default values
+
+replicaCount: 2
+
+image:
+  repository: comprint/cpc-vapt
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  type: ClusterIP
+  port: 8088
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 4Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+env:
+  CPC_VAPT_PORT: "8088"
+  OPENVAS_URL: "https://openvas:9392"

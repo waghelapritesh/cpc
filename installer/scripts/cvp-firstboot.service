@@ -1,6 +1,8 @@
 [Unit]
 Description=CVP First Boot Setup Wizard
 After=multi-user.target
+Before=cvp-dcui.service
+Conflicts=cvp-dcui.service getty@tty1.service
 ConditionPathExists=!/etc/cvp/.setup-complete
 
 [Service]
@@ -10,7 +12,8 @@ StandardInput=tty
 StandardOutput=tty
 TTYPath=/dev/tty1
 TTYReset=yes
-RemainAfterExit=yes
+TTYVHangup=yes
+RemainAfterExit=no
 
 [Install]
 WantedBy=multi-user.target
